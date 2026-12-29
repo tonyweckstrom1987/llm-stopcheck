@@ -15,13 +15,12 @@ small verdict (`Verdict`) whose code is stable, so you can log it and alert on i
 ## Installation
 
 ```
-pip install llm-stopcheck   # from PyPI (0.1.0); no dependencies, Python 3.10+
+pip install llm-stopcheck   # from PyPI; no dependencies, Python 3.10+
 pip install .               # or from a clone of this repo, run in the repo root
 ```
 
-The PyPI release 0.1.0 does not yet include the CLI options `--near-limit`, `--allow-empty` and
-`--version`, nor several input files in one call (see the CLI section). They are on `main` and need a
-newer release or an install from the repo. Without installing, you can run the CLI from a clone with
+The CLI options `--near-limit`, `--allow-empty` and `--version`, and several input files in one call,
+need version 0.2.0 or newer. Without installing, you can run the CLI from a clone with
 `PYTHONPATH=src python3 -m llm_stopcheck response.json`.
 
 ## Usage
@@ -111,7 +110,7 @@ Output (one line per file):
 `stopcheck=reasoning_exhausted finish=length native=- tokens=3000/3000 reasoning_tokens=3000 hint=raise_max_tokens`.
 When a warning applies, the line ends with `warn=near_limit` or `warn=at_limit`. Exit code 0 = ok,
 1 = failed verdict, 2 = usage error or unreadable input (also `--max-tokens` of 0 or less, and
-`--near-limit` outside the range (0, 1]; PyPI 0.1.0 accepts a `--max-tokens` of 0). Warnings
+`--near-limit` outside the range (0, 1]). Warnings
 (`near_limit`, `at_limit`) do not change the exit code and are also printed to stderr as one `warnings: ...` line.
 
 With `--json` each file prints one JSON object with the keys `ok`, `code`, `reason`, `hint`,
@@ -119,10 +118,9 @@ With `--json` each file prints one JSON object with the keys `ok`, `code`, `reas
 `content_chars` and `warnings` (a list). Missing values are `null`.
 
 Several files may be given (`llm-stopcheck a.json b.json`): each gets its own output line, and the exit
-code is the worst of them (not in PyPI 0.1.0). Options: `--near-limit 0.9` changes the `near_limit`
+code is the worst of them. Options: `--near-limit 0.9` changes the `near_limit`
 warning threshold (default 0.95), `--allow-empty` accepts empty content (tool-call-only responses), and
-`--version` prints the version. These three also need a newer version than PyPI 0.1.0; one file,
-`--max-tokens` and `--json` work in 0.1.0.
+`--version` prints the version.
 
 `format_record` sanitises its values (ASCII only, no newlines, `=` replaced, at most 60 characters per
 value), so model output cannot forge a log record.
