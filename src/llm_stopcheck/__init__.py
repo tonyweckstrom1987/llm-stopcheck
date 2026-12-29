@@ -9,4 +9,4 @@ from .errors import (  # noqa: F401
     ensure, format_record, raise_for_verdict,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
